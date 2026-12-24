@@ -29,7 +29,7 @@ asymmetric loss (`loss="asl"`) is available as an alternative.
 - `lsi_train.py` one model + one technique; options: chunks, loss, KD student (`student_layers`, `kd_teacher`),
   `save_chunks` (vector and scores of every chunk, for Stage B).
 - `lsi_grid.py` `run_grid` (techniques on both GPUs), `run_kd`, `ensemble`, `compare_all`, `report`.
-- `lsi_hier.py` Stage B; `lsi_mid.py` mid-training; `p5_paths.py` reuses the Phase 4 building blocks from `../phase4`.
+- `lsi_hier.py` Stage B; `lsi_mid.py` mid-training; `p5_paths.py` reuses the Phase 4 building blocks from `../phase4_court_judgment_prediction`.
 - `phase5_run.ipynb` the Kaggle notebook for one model (set `MODEL`); `phase5_final.ipynb` the cross-model ensemble.
 - Tests: `test_lsi_data.py` (no torch), `test_lsi_mid.py`, `test_lsi_train.py`, `test_lsi_hier.py` (tiny stand-in
   models; the notebook runs them first).

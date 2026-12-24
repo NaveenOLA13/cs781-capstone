@@ -1,10 +1,10 @@
 """Shared tail of train_ner.py and ensemble.py (torch-free): dev scoring, dev-selected post-processing
-(phase2/postproc.py) and the fold3 submission."""
+(phase2_legal_named_entity_recognition/postproc.py) and the fold3 submission."""
 
 import json
 import os
 
-from phase2 import ner_data as D
+from phase2_legal_named_entity_recognition import ner_data as D
 
 
 def finalize(
@@ -25,7 +25,7 @@ def finalize(
     postproc=1,
 ):
     """dev scoring + post-processing selection on dev + test submission."""
-    from phase2 import postproc as PP
+    from phase2_legal_named_entity_recognition import postproc as PP
 
     dev_gold = {k: gold[k] for k in dev_ids}
 

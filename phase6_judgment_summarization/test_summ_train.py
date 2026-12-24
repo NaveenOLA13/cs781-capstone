@@ -14,7 +14,7 @@ import torch.nn.functional as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(1, os.path.join(os.path.dirname(HERE), "phase4"))
+sys.path.insert(1, os.path.join(os.path.dirname(HERE), "phase4_court_judgment_prediction"))
 import summ_data as SD  # noqa: E402
 import summ_grid as G  # noqa: E402
 import summ_model as SM  # noqa: E402

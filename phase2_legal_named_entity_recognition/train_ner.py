@@ -14,12 +14,12 @@ import torch
 import torch.nn.functional as F
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [ROOT, os.path.join(ROOT, "phase1")]
+sys.path[:0] = [ROOT, os.path.join(ROOT, "phase1_pretraining")]
 from bpe import BPETokenizer  # noqa: E402
-from phase2 import ner_data as D  # noqa: E402
-from phase2.ner_model import build_ner_model, load_ner_checkpoint, kd_loss  # noqa: E402
-from phase2.peft import count_trainable  # noqa: E402
-from phase2.finalize import finalize  # noqa: E402
+from phase2_legal_named_entity_recognition import ner_data as D  # noqa: E402
+from phase2_legal_named_entity_recognition.ner_model import build_ner_model, load_ner_checkpoint, kd_loss  # noqa: E402
+from phase2_legal_named_entity_recognition.peft import count_trainable  # noqa: E402
+from phase2_legal_named_entity_recognition.finalize import finalize  # noqa: E402
 
 
 def get_args():
@@ -28,7 +28,7 @@ def get_args():
     ap.add_argument("--run", required=True)
     ap.add_argument("--out_dir", default="runs_ner")
     ap.add_argument("--data_dir", default=None, help="local copy of Phase_2_LNER (else HF stream)")
-    ap.add_argument("--tokenizer", default=os.path.join(ROOT, "phase1", "tok", "bpe12k", "tokenizer.json"))
+    ap.add_argument("--tokenizer", default=os.path.join(ROOT, "phase1_pretraining", "tok", "bpe12k", "tokenizer.json"))
     ap.add_argument("--method", default="full", choices=["full", "top", "head", "lora", "lorma_plus", "lorma_pi"])
     ap.add_argument("--top_k", type=int, default=1, help="--method top: number of top layers to train")
     ap.add_argument("--head", default="linear", choices=["linear", "bigru"])

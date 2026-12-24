@@ -8,7 +8,7 @@ test score: 0.7765 (mid-trained Llama, whole case read in 8 chunks with a BiGRU 
 | Stage | What | File |
 |---|---|---|
 | Data cleaning | the dev file contained the whole test set with labels, and train / dev had repeated texts; test cases are removed from dev and repeated texts from both (train 37,387 -> 31,677, dev 3,505 -> 994) | `cj_data.py` |
-| Model loading | builds a Phase 1 model from its checkpoint and the bpe12k tokenizer from `phase1/`; shared by Phases 4 to 7 | `cj_models.py` |
+| Model loading | builds a Phase 1 model from its checkpoint and the bpe12k tokenizer from `phase1_pretraining/`; shared by Phases 4 to 7 | `cj_models.py` |
 | Mid-training | next-token prediction on the train + dev judgments (40M tokens for Llama), never test text; not for the encoder-decoder | `cj_mid.py` |
 | Fine-tuning techniques (own code) | frozen, full, partial (top third), gradual unfreezing, BitFit, LoRMA, AdaLoRA, adapters, LoRA, QLoRA (4-bit NF4), (IA)^3; low-rank updates also work on GRU weights | `cj_tech.py` |
 | Stage A | last 512 tokens of a case (training: last 3 chunks of 512, stride 448, as separate examples) -> last-token or mean pooling -> linear layer with 2 outputs; class-weighted cross-entropy | `cj_train.py` |

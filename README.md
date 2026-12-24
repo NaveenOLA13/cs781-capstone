@@ -23,28 +23,28 @@ Each phase folder has a `best_submission.py` that reruns its best submission wit
 
 | Phase | File | Model | Codabench |
 |---|---|---|---|
-| 1 | `phase1/best_submission.py` | Llama-style 85M, `generate.py` | 0.8288 |
-| 2 | `phase2/best_submission.py` | encoder-decoder, full fine-tuning, linear head | 0.4715 |
-| 3 | `phase3/best_submission.py` | Llama + LoRA + BiGRU, 5 copies, Viterbi smoothing | 0.5079 |
-| 4 | `phase4/best_submission.py` | mid-trained Llama, full fine-tuning, whole case (`gru_attn`) | 0.7765 |
-| 5 | `phase5/best_submission.py` | mid-trained Llama runs, statute-wise attention, ensemble | 0.3678 |
-| 6 | `phase6/best_submission.py` | mid-trained decoder-only, full fine-tuning, best of three decodings | 0.8518 |
-| 7 | `phase7/best_submission.py` | final ranking over the Llama runs (dates, votes, citation contexts, citator) | 0.4914 |
+| 1 | `phase1_pretraining/best_submission.py` | Llama-style 85M, `generate.py` | 0.8288 |
+| 2 | `phase2_legal_named_entity_recognition/best_submission.py` | encoder-decoder, full fine-tuning, linear head | 0.4715 |
+| 3 | `phase3_rhetorical_role_labelling/best_submission.py` | Llama + LoRA + BiGRU, 5 copies, Viterbi smoothing | 0.5079 |
+| 4 | `phase4_court_judgment_prediction/best_submission.py` | mid-trained Llama, full fine-tuning, whole case (`gru_attn`) | 0.7765 |
+| 5 | `phase5_legal_statute_identification/best_submission.py` | mid-trained Llama runs, statute-wise attention, ensemble | 0.3678 |
+| 6 | `phase6_judgment_summarization/best_submission.py` | mid-trained decoder-only, full fine-tuning, best of three decodings | 0.8518 |
+| 7 | `phase7_prior_case_retrieval/best_submission.py` | final ranking over the Llama runs (dates, votes, citation contexts, citator) | 0.4914 |
 
 ## Layout
 
 ```
-phase1/   tokenizer, corpus preparation, the four architectures (models/), pretraining, configs, tokenizer file
-phase2/   named entity recognition (BIO tagging, own LoRA / LoRMA)
-phase3/   rhetorical roles; also the shared backbone wrapper (rr_backbone.py) and heads (rr_head.py)
-phase4/   judgment prediction; also the model loader (cj_models.py) and all fine-tuning techniques (cj_tech.py)
-phase5/   statute identification
-phase6/   summarization
-phase7/   prior case retrieval
+phase1_pretraining/                       tokenizer, corpus preparation, the four architectures (models/), pretraining, configs, tokenizer file
+phase2_legal_named_entity_recognition/    named entity recognition (BIO tagging, own LoRA / LoRMA)
+phase3_rhetorical_role_labelling/         rhetorical roles; also the shared backbone wrapper (rr_backbone.py) and heads (rr_head.py)
+phase4_court_judgment_prediction/         judgment prediction; also the model loader (cj_models.py) and all fine-tuning techniques (cj_tech.py)
+phase5_legal_statute_identification/      statute identification
+phase6_judgment_summarization/            summarization
+phase7_prior_case_retrieval/              prior case retrieval
 ```
 
-Later phases reuse earlier code: Phases 4 to 7 load models with `phase4/cj_models.py` (which puts `phase1/` and
-`phase3/` on the import path) and fine-tune them with `phase4/cj_tech.py`; each phase's `p*_paths.py` makes those
+Later phases reuse earlier code: Phases 4 to 7 load models with `phase4_court_judgment_prediction/cj_models.py` (which puts `phase1_pretraining/` and
+`phase3_rhetorical_role_labelling/` on the import path) and fine-tune them with `phase4_court_judgment_prediction/cj_tech.py`; each phase's `p*_paths.py` makes those
 folders importable.
 
 ## Setup
@@ -60,4 +60,4 @@ notebooks as a dataset. Each phase folder has a README with its method, files an
 ## Tests
 
 Every phase has self-tests (`test_*.py`) that run on tiny stand-in models or fake data, for example
-`cd phase7 && python test_pcr_final.py`. The tests of data and ranking code need no torch; the others need torch.
+`cd phase7_prior_case_retrieval && python test_pcr_final.py`. The tests of data and ranking code need no torch; the others need torch.

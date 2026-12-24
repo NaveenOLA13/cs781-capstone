@@ -16,7 +16,7 @@ import torch.nn.functional as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(1, os.path.join(os.path.dirname(HERE), "phase4"))
+sys.path.insert(1, os.path.join(os.path.dirname(HERE), "phase4_court_judgment_prediction"))
 import p7_paths  # noqa: E402,F401
 import cj_tech as T  # noqa: E402
 import pcr_data as PD  # noqa: E402

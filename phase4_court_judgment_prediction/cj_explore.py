@@ -122,12 +122,12 @@ for lab in ("0", "1"):
 
 # --- our bpe12k tokenizer
 try:
-    sys.path.insert(0, os.path.join(REPO, "phase1"))
+    sys.path.insert(0, os.path.join(REPO, "phase1_pretraining"))
     from bpe import BPETokenizer
 
     tok = None
-    files = sorted(p for p in glob.glob(f"{REPO}/phase1/tok/**/*", recursive=True) if os.path.isfile(p))
-    cands = [f"{REPO}/phase1/tok/bpe12k"] + files + sorted({os.path.splitext(p)[0] for p in files} - set(files))
+    files = sorted(p for p in glob.glob(f"{REPO}/phase1_pretraining/tok/**/*", recursive=True) if os.path.isfile(p))
+    cands = [f"{REPO}/phase1_pretraining/tok/bpe12k"] + files + sorted({os.path.splitext(p)[0] for p in files} - set(files))
     for c in cands:
         try:
             tok = BPETokenizer.load(c)

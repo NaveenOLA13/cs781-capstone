@@ -8,9 +8,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [ROOT, os.path.join(ROOT, "phase1")]
+sys.path[:0] = [ROOT, os.path.join(ROOT, "phase1_pretraining")]
 from models import build_model, init_weights  # noqa: E402
-from phase2.peft import apply_peft, DEFAULT_TARGETS  # noqa: E402
+from phase2_legal_named_entity_recognition.peft import apply_peft, DEFAULT_TARGETS  # noqa: E402
 
 
 def feat_dim(arch, mcfg):

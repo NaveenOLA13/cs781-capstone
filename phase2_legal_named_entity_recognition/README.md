@@ -13,10 +13,10 @@ writes character-span predictions for fold3.
 | `run_phase2.sh` | the experiment plan (4 backbones, full/LoRA/LoRMA₊/LoRMA_π/head-only, KD + control, ablations) |
 
 ## Kaggle quick start
-1. Attach: this repository (the tokenizer is `phase1/tok/bpe12k/tokenizer.json`), the Phase 1 `best.pt` files as a dataset, GPU T4.
+1. Attach: this repository (the tokenizer is `phase1_pretraining/tok/bpe12k/tokenizer.json`), the Phase 1 `best.pt` files as a dataset, GPU T4.
 2. Add `HF_TOKEN` as a Kaggle secret (same as Phase 1).
-3. From the repository root: `python phase2/check_offsets.py`
-4. Smoke test: `python phase2/train_ner.py --phase1 <best.pt> --run smoke --max_docs 8 --epochs 1 --no_test`
+3. From the repository root: `python phase2_legal_named_entity_recognition/check_offsets.py`
+4. Smoke test: `python phase2_legal_named_entity_recognition/train_ner.py --phase1 <best.pt> --run smoke --max_docs 8 --epochs 1 --no_test`
 5. Run experiments from `run_phase2.sh` (several Kaggle notebooks in parallel to save time).
 6. Upload `runs_ner/<run>/sub/submission.zip` (prediction.json at zip root, every fold3 id).
 

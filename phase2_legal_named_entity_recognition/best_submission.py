@@ -6,7 +6,7 @@ Method: full fine-tuning with a linear BIO tag head (12 labels -> 25 tags), lear
 training documents, split by document. This is the `encdec_full` line of `run_phase2.sh`.
 
 Run from the repository root (HF_TOKEN set, the dataset is gated):
-    python phase2/best_submission.py --phase1 /path/to/encdec_86m_v1/best.pt
+    python phase2_legal_named_entity_recognition/best_submission.py --phase1 /path/to/encdec_86m_v1/best.pt
 Output: runs_ner/encdec_full/sub/submission.zip (prediction.json for every fold-3 document)
 """
 

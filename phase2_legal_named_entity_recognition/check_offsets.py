@@ -7,15 +7,15 @@ import sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [ROOT, os.path.join(ROOT, "phase1")]
+sys.path[:0] = [ROOT, os.path.join(ROOT, "phase1_pretraining")]
 from bpe import BPETokenizer  # noqa: E402
-from phase2 import ner_data as D  # noqa: E402
+from phase2_legal_named_entity_recognition import ner_data as D  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data_dir", default=None)
-    ap.add_argument("--tokenizer", default=os.path.join(ROOT, "phase1", "tok", "bpe12k", "tokenizer.json"))
+    ap.add_argument("--tokenizer", default=os.path.join(ROOT, "phase1_pretraining", "tok", "bpe12k", "tokenizer.json"))
     ap.add_argument("--show", type=int, default=25)
     a = ap.parse_args()
 

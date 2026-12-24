@@ -18,9 +18,9 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "phase4"))  # cj_models: loads a Phase 1 model
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "phase4_court_judgment_prediction"))  # cj_models: loads a Phase 1 model
 
-from cj_models import load_model, load_tokenizer  # noqa: E402  (also puts phase1/ and phase3/ on the path)
+from cj_models import load_model, load_tokenizer  # noqa: E402  (also puts phase1_pretraining/ and phase3_rhetorical_role_labelling/ on the path)
 from rr_backbone import make_backbone  # noqa: E402
 from rr_final import run_final  # noqa: E402
 

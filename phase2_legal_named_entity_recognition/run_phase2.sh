@@ -8,9 +8,9 @@ DEC=$P1/decoder_80m_v1/best.pt
 LLAMA=$P1/llama_85m_v1/best.pt
 MOE=$P1/moe_214m_v1/best.pt
 ENCDEC=$P1/encdec_86m_v1/best.pt
-T=phase2/train_ner.py
+T=phase2_legal_named_entity_recognition/train_ner.py
 
-python phase2/check_offsets.py
+python phase2_legal_named_entity_recognition/check_offsets.py
 python $T --phase1 $LLAMA --run smoke --max_docs 8 --epochs 1 --no_test
 
 # backbones x techniques

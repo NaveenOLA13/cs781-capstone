@@ -13,8 +13,8 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get("CS781_REPO") or os.path.dirname(HERE)
-PHASE1 = os.path.join(REPO, "phase1")
-for p in (os.path.join(REPO, "phase3"), PHASE1):
+PHASE1 = os.path.join(REPO, "phase1_pretraining")
+for p in (os.path.join(REPO, "phase3_rhetorical_role_labelling"), PHASE1):
     if p not in sys.path:
         sys.path.insert(0, p)
 
@@ -110,15 +110,15 @@ def _load_weights(model, ck: dict, min_loaded: float = 0.95) -> float:
 
 
 def tokenizer_candidates(repo: str = REPO) -> list[str]:
-    """Paths to try with BPETokenizer.load: phase1/tok/bpe12k, every file under phase1/tok/, and those without extension."""
+    """Paths to try with BPETokenizer.load: phase1_pretraining/tok/bpe12k, every file under phase1_pretraining/tok/, and those without extension."""
     files = sorted(
-        p for p in glob.glob(os.path.join(repo, "phase1", "tok", "**", "*"), recursive=True) if os.path.isfile(p)
+        p for p in glob.glob(os.path.join(repo, "phase1_pretraining", "tok", "**", "*"), recursive=True) if os.path.isfile(p)
     )
     first = [p for p in files if "bpe12k" in p]
     rest = [p for p in files if "bpe12k" not in p]
     stems = sorted({os.path.splitext(p)[0] for p in files} - set(files))
     out = []
-    for c in [os.path.join(repo, "phase1", "tok", "bpe12k")] + first + rest + stems:
+    for c in [os.path.join(repo, "phase1_pretraining", "tok", "bpe12k")] + first + rest + stems:
         if c not in out:
             out.append(c)
     return out
